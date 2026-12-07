@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0f0f">
+<title>A evolução do YouTube | Sistemas Legados</title>
+<style>
+:root{
+  --red:#ff0033; --red2:#cc001f; --bg:#0f0f0f; --panel:#181818;
+  --panel2:#222; --text:#f5f5f5; --muted:#aaa; --line:#333;
+  --white:#fff; --radius:22px; --shadow:0 24px 80px #0008;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Inter,Arial,Helvetica,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 15%,#ff00331b,transparent 28%),radial-gradient(circle at 5% 90%,#ffffff0a,transparent 25%)}
+.topbar{height:7px;background:#292929;position:fixed;top:0;left:0;right:0;z-index:20}
+.progress{height:100%;width:9.09%;background:var(--red);transition:width .35s ease;box-shadow:0 0 18px #ff003366}
+.deck{height:100%;width:100%;position:relative}
+.slide{position:absolute;inset:0;padding:clamp(28px,5vw,76px) clamp(24px,7vw,110px) 100px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(38px) scale(.99);pointer-events:none;transition:opacity .45s ease,transform .45s ease;overflow:auto}
+.slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto}
+.kicker{display:flex;align-items:center;gap:11px;color:#ff496a;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(10px,1vw,13px);font-weight:800;margin-bottom:18px}
+.kicker:before{content:"";width:26px;height:3px;background:var(--red);border-radius:9px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(42px,7.4vw,100px);line-height:.98;letter-spacing:-.065em;margin-bottom:24px;max-width:950px}
+h2{font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.045em;margin-bottom:18px}
+h3{font-size:clamp(18px,2vw,25px);margin-bottom:9px}
+p{font-size:clamp(15px,1.55vw,20px);line-height:1.55;color:#d0d0d0;max-width:850px}
+.accent{color:var(--red)}
+.muted{color:var(--muted)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.05em;font-size:22px}
+.play{width:35px;height:25px;background:var(--red);border-radius:8px;display:inline-grid;place-items:center}
+.play:after{content:"";border-left:10px solid white;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:center}
+.hero-copy p{font-size:clamp(17px,1.8vw,23px);max-width:650px}
+.hero-art{min-height:300px;display:grid;place-items:center;position:relative}
+.big-play{width:min(28vw,310px);aspect-ratio:1.35;background:linear-gradient(145deg,#ff1744,#c90029);border-radius:30%;display:grid;place-items:center;box-shadow:0 30px 100px #ff003344;transform:rotate(-7deg)}
+.big-play:after{content:"";border-left:min(7vw,85px) solid white;border-top:min(4.5vw,53px) solid transparent;border-bottom:min(4.5vw,53px) solid transparent;margin-left:15px}
+.orbit{position:absolute;width:min(38vw,420px);aspect-ratio:1;border:1px solid #ffffff20;border-radius:50%;animation:spin 28s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 20px var(--red)}
+.orbit:before{top:12%;left:18%}.orbit:after{right:8%;bottom:25%;background:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{border:1px solid #ffffff25;background:#ffffff0b;padding:9px 14px;border-radius:999px;color:#ddd;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.card{background:linear-gradient(145deg,#202020,#151515);border:1px solid #ffffff12;border-radius:var(--radius);padding:clamp(18px,2.1vw,28px);min-height:150px;box-shadow:0 12px 35px #0002}
+.card p{font-size:15px;margin:0;color:#aaa}
+.number{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.06em;color:var(--red);margin-bottom:12px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:42px;position:relative}
+.timeline:before{content:"";position:absolute;left:3%;right:3%;top:17px;height:2px;background:#444}
+.time-item{position:relative;padding:48px 14px 0 0}
+.time-item:before{content:"";position:absolute;top:10px;left:0;width:16px;height:16px;border:4px solid var(--red);background:var(--bg);border-radius:50%;z-index:1}
+.time-item strong{display:block;color:#fff;font-size:clamp(16px,1.5vw,20px);margin-bottom:8px}
+.time-item span{font-size:14px;line-height:1.4;color:#aaa;display:block}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.quote{font-size:clamp(24px,3.2vw,42px);line-height:1.15;letter-spacing:-.04em;font-weight:800;border-left:5px solid var(--red);padding-left:24px}
+.stat{background:#1d1d1d;border-radius:20px;padding:24px;border:1px solid #ffffff12}
+.stat b{font-size:clamp(32px,4vw,52px);letter-spacing:-.06em;display:block;color:white}
+.stat small{color:#aaa;font-size:13px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
+.feature{display:flex;gap:13px;align-items:flex-start;padding:16px;background:#1b1b1b;border:1px solid #ffffff10;border-radius:16px}
+.feature .ico{flex:0 0 34px;height:34px;border-radius:11px;background:#ff003322;color:#ff4568;display:grid;place-items:center;font-weight:900}
+.feature p{font-size:14px;margin:0;color:#aaa}
+.feature strong{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.panel{background:#191919;border:1px solid #ffffff14;border-radius:20px;padding:24px}
+.panel ul{padding-left:19px;margin:12px 0 0;color:#bbb;line-height:1.8}
+.panel.good{border-top:3px solid #ff0033}.panel.future{border-top:3px solid #777}
+.end{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:28px}
+.end .play{width:90px;height:64px;border-radius:18px}
+.end .play:after{border-left-width:27px;border-top-width:16px;border-bottom-width:16px}
+.footer{position:fixed;bottom:0;left:0;right:0;height:76px;padding:0 clamp(20px,5vw,70px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,#0f0f0f 65%,transparent);z-index:15}
+.counter{font-size:13px;color:#888;letter-spacing:.12em}
+.controls{display:flex;align-items:center;gap:10px}
+.navbtn{border:1px solid #ffffff25;background:#1d1d1d;color:white;border-radius:50%;width:43px;height:43px;font-size:20px;cursor:pointer;transition:.2s}
+.navbtn:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.navbtn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.hint{font-size:12px;color:#777;margin-right:12px}
+.sources{font-size:13px;line-height:1.7;color:#aaa}
+.sources a{color:#ff6680;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+@media(max-width:760px){
+ .slide{padding:55px 24px 100px;justify-content:flex-start}
+ .hero,.split{grid-template-columns:1fr}.hero-art{min-height:190px;order:-1}.big-play{width:170px}.orbit{width:230px}
+ .grid{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr;gap:12px;margin-top:20px}.timeline:before{left:7px;top:12px;bottom:12px;width:2px;height:auto;right:auto}
+ .time-item{padding:0 0 0 35px}.time-item:before{top:2px}
+ .feature-list,.two-col{grid-template-columns:1fr}
+ .hint{display:none}
+}
+@media(max-height:650px) and (min-width:761px){.slide{padding-top:45px;padding-bottom:85px}.card{min-height:120px;padding:17px}.grid{margin-top:14px}.timeline{margin-top:20px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="progress" id="progress"></div></div>
+<main class="deck" id="deck">
+<section class="slide active">
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="logo"><span class="play"></span> YouTube</div>
+   <div class="kicker" style="margin-top:42px">Sistemas legados · Estudo de caso</div>
+   <h1>A evolução de um <span class="accent">gigante</span> digital.</h1>
+   <p>De uma simples plataforma de vídeos a um ecossistema global de tecnologia, entretenimento e criação.</p>
+   <div class="pills"><span class="pill">2005 — 2026</span><span class="pill">História e modernização</span><span class="pill">Perspectivas até 2036</span></div>
+  </div>
+  <div class="hero-art"><div class="orbit"></div><div class="big-play"></div></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">01 · Apresentando o sistema</div>
+ <h2>O que é o <span class="accent">YouTube?</span></h2>
+ <p>Uma plataforma digital de compartilhamento e reprodução de vídeos, que conecta criadores, espectadores, anunciantes e comunidades.</p>
+ <div class="grid">
+  <article class="card"><div class="number">01</div><h3>Publicar</h3><p>Qualquer pessoa pode criar um canal e compartilhar vídeos com o mundo.</p></article>
+  <article class="card"><div class="number">02</div><h3>Descobrir</h3><p>Pesquisa, página inicial e recomendações ajudam a encontrar conteúdos.</p></article>
+  <article class="card"><div class="number">03</div><h3>Conectar</h3><p>Comentários, transmissões ao vivo e comunidades aproximam pessoas.</p></article>
+ </div>
+ <p class="muted" style="margin-top:22px;font-size:14px">Hoje, o YouTube faz parte da Alphabet e funciona em celulares, computadores, tablets e Smart TVs.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">02 · Origem</div>
+ <h2>Uma ideia simples, <span class="accent">uma mudança enorme.</span></h2>
+ <div class="split">
+  <div>
+   <p>O YouTube nasceu em fevereiro de 2005, criado por Chad Hurley, Steve Chen e Jawed Karim. A proposta era facilitar o envio e o compartilhamento de vídeos pela internet.</p>
+   <p>Naquele período, publicar vídeos online era menos simples: arquivos pesados, conexões lentas e pouca praticidade dificultavam a experiência.</p>
+   <div class="pills"><span class="pill">Fundação: fevereiro de 2005</span><span class="pill">Primeiro vídeo: abril de 2005</span></div>
+  </div>
+  <div class="stat"><small>PRIMEIRO VÍDEO DA PLATAFORMA</small><b>“Me at the zoo”</b><p>Publicado em 23 de abril de 2005. Um registro curto no zoológico de San Diego que marcou o início da história do YouTube.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">03 · Um ponto de virada</div>
+ <h2>A aquisição pelo <span class="accent">Google.</span></h2>
+ <div class="split">
+  <div>
+   <p>Em outubro de 2006, o Google anunciou a compra do YouTube por aproximadamente <strong style="color:white">US$ 1,65 bilhão em ações</strong>.</p>
+   <p>A aquisição acelerou os investimentos em infraestrutura, distribuição de vídeos e capacidade de atender uma audiência internacional em rápido crescimento.</p>
+  </div>
+  <div class="stat"><small>VALOR ANUNCIADO NA AQUISIÇÃO · 2006</small><b class="accent">US$ 1,65 bi</b><p>Mais recursos e integração tecnológica ajudaram o serviço a crescer em escala mundial.</p></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">04 · Primeira onda de modernização</div>
+ <h2>2007–2012: o YouTube <span class="accent">amadurece.</span></h2>
+ <p>O serviço começou a deixar de ser apenas um site de vídeos e passou a estruturar um ecossistema para criadores e espectadores.</p>
+ <div class="timeline">
+  <div class="time-item"><strong>2007</strong><span>Expansão do Programa de Parcerias e monetização.</span></div>
+  <div class="time-item"><strong>2008</strong><span>Avanços na qualidade de reprodução e na experiência do usuário.</span></div>
+  <div class="time-item"><strong>2010</strong><span>Crescimento do acesso por smartphones e aplicativos móveis.</span></div>
+  <div class="time-item"><strong>2011</strong><span>Ampliação de transmissões ao vivo e novos formatos.</span></div>
+  <div class="time-item"><strong>2012</strong><span>Analytics e ferramentas para acompanhar o desempenho dos canais.</span></div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">05 · Novos formatos e serviços</div>
+ <h2>2013–2019: uma plataforma <span class="accent">multifuncional.</span></h2>
+ <div class="feature-list">
+  <div class="feature"><span class="ico">4K</span><div><strong>Mais qualidade</strong><p>Suporte a resoluções maiores e experiências audiovisuais mais ricas.</p></div></div>
+  <div class="feature"><span class="ico">LIVE</span><div><strong>Ao vivo</strong><p>Transmissões e eventos em tempo real ganharam espaço.</p></div></div>
+  <div class="feature"><span class="ico">♪</span><div><strong>Novos serviços</strong><p>Expansão de produtos como YouTube Music e YouTube Premium.</p></div></div>
+  <div class="feature"><span class="ico">AI</span><div><strong>Recomendação</strong><p>Algoritmos evoluíram para organizar e sugerir vídeos relevantes.</p></div></div>
+ </div>
+ <p style="margin-top:22px">O YouTube passou a atender diferentes hábitos: música, jogos, educação, entretenimento e transmissões.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">06 · Transformação recente</div>
+ <h2>2020–2026: novos hábitos, <span class="accent">novas ferramentas.</span></h2>
+ <div class="split">
+  <div>
+   <p>O consumo de vídeos curtos ganhou força, e o YouTube respondeu com o Shorts. A plataforma também reforçou sua presença nas TVs conectadas e ampliou recursos para quem produz conteúdo.</p>
+   <p>A inteligência artificial passou a apoiar tarefas como legendagem, tradução, moderação e ferramentas criativas.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:0">
+   <div class="card"><div class="number">Shorts</div><p>Vídeos curtos e verticais.</p></div>
+   <div class="card"><div class="number">TV</div><p>Experiência em telas grandes.</p></div>
+   <div class="card"><div class="number">IA</div><p>Novos recursos de criação e apoio.</p></div>
+   <div class="card"><div class="number">Live</div><p>Interação em tempo real.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <div class="kicker">07 · Conceito da matéria</div>
+ <h2>Por que estudar o YouTube como <span class="accent">sistema legado?</span></h2>
+ <p>Um sistema legado é uma solução tecnológica existente há bastante tempo, que continua relevante e precisa conviver com tecnologias, regras e necessidades novas.</p>
+ <div class="grid">
+  <article class="card"><div class="number">20+</div><h3>Anos de evolução</h3><p>O serviço atravessou várias gerações de dispositivos, redes e hábitos digitais.</p></article>
+  <article class="card"><div class="number">∞</div><h3>Compatibilidade</h3><p>Novos recursos precisam funcionar junto de serviços e conteúdos já existentes.</p></article>
+  <article class="card"><div class="number">24/7</div><h3>Continuidade</h3><p>Atualizar a plataforma sem interromper a experiência de milhões de pessoas é um desafio.</p></article>
+ </div>
+ <p class="quote" style="margin-top:25px">Legado não significa necessariamente ultrapassado. Significa que a evolução precisa respeitar o que já funciona.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">08 · Olhando para frente</div>
+ <h2>2027–2036: como o YouTube pode <span class="accent">evoluir?</span></h2>
+ <div class="feature-list">
+  <div class="feature"><span class="ico">AI</span><div><strong>IA mais útil</strong><p>Tradução, dublagem e ferramentas criativas mais naturais.</p></div></div>
+  <div class="feature"><span class="ico">◎</span><div><strong>Controle do algoritmo</strong><p>Mais transparência e opções para personalizar recomendações.</p></div></div>
+  <div class="feature"><span class="ico">✓</span><div><strong>Autenticidade</strong><p>Detecção mais eficaz de golpes, deepfakes e manipulações.</p></div></div>
+  <div class="feature"><span class="ico">♿</span><div><strong>Acessibilidade</strong><p>Legendas, audiodescrição e navegação mais inclusivas.</p></div></div>
+  <div class="feature"><span class="ico">↗</span><div><strong>Eficiência</strong><p>Infraestrutura com menor consumo de energia por reprodução.</p></div></div>
+  <div class="feature"><span class="ico">🔒</span><div><strong>Privacidade</strong><p>Controles mais claros sobre dados e experiências personalizadas.</p></div></div>
+ </div>
+ <p class="muted" style="font-size:13px;margin-top:18px">Estas são possibilidades de evolução, não funcionalidades garantidas ou um cronograma oficial.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">09 · O que ainda precisa melhorar</div>
+ <h2>Inovar também significa <span class="accent">resolver problemas.</span></h2>
+ <div class="two-col">
+  <div class="panel good"><h3>Oportunidades</h3><ul><li>Conteúdo acessível em mais idiomas.</li><li>Ferramentas melhores para criadores.</li><li>Experiência consistente em qualquer tela.</li><li>Mais controle sobre recomendações.</li></ul></div>
+  <div class="panel future"><h3>Desafios</h3><ul><li>Desinformação e conteúdo manipulado.</li><li>Proteção de crianças e adolescentes.</li><li>Privacidade e uso responsável de dados.</li><li>Equilíbrio entre anúncios e experiência.</li></ul></div>
+ </div>
+ <p style="margin-top:24px">A modernização não deve ser medida apenas pela quantidade de recursos novos, mas também pela segurança, confiança e qualidade do serviço.</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">10 · Encerramento</div>
+ <h2>Um sistema não precisa ser substituído para continuar <span class="accent">evoluindo.</span></h2>
+ <p>O YouTube mostra como uma plataforma pode preservar sua finalidade original enquanto transforma sua tecnologia, seus serviços e sua relação com os usuários.</p>
+ <div class="end"><span class="play"></span><div><h3>O futuro depende de modernização contínua.</h3><p class="muted" style="margin:0">Inovação · Segurança · Acessibilidade · Experiência</p></div></div>
+ <p style="margin-top:42px;font-weight:800;color:white;font-size:clamp(22px,3vw,34px)">Obrigado pela atenção!</p>
+</section>
+
+<section class="slide">
+ <div class="kicker">11 · Fontes de pesquisa</div>
+ <h2>Referências e <span class="accent">fontes.</span></h2>
+ <p>Materiais para aprofundar a história e as transformações da plataforma.</p>
+ <div class="sources">
+  <p><a href="https://blog.youtube/" target="_blank" rel="noopener">YouTube Official Blog</a> — anúncios, produtos e atualizações oficiais.</p>
+  <p><a href="https://www.youtube.com/intl/ALL_us/howyoutubeworks/" target="_blank" rel="noopener">How YouTube Works</a> — explicações sobre funcionamento e políticas.</p>
+  <p><a href="https://www.britannica.com/money/YouTube" target="_blank" rel="noopener">Encyclopaedia Britannica — YouTube</a> — contexto histórico.</p>
+  <p><a href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="noopener">Me at the zoo</a> — primeiro vídeo publicado na plataforma.</p>
+  <p><a href="https://blog.google/press/" target="_blank" rel="noopener">Google Press</a> — comunicados corporativos e histórico da aquisição.</p>
+ </div>
+ <p class="muted" style="font-size:13px;margin-top:26px">Use as fontes para conferir datas e complementar a fala. As previsões para 2027–2036 são projeções elaboradas para esta apresentação.</p>
+</section>
+</main>
+<footer class="footer">
+ <div class="counter" id="counter">01 / 12</div>
+ <div class="controls"><span class="hint">Use ← → ou espaço para navegar</span><button class="navbtn" id="prev" aria-label="Slide anterior">‹</button><button class="navbtn" id="next" aria-label="Próximo slide">›</button></div>
+</footer>
+<script>
+(() => {
+ const slides = [...document.querySelectorAll('.slide')];
+ const progress = document.getElementById('progress');
+ const counter = document.getElementById('counter');
+ const prev = document.getElementById('prev');
+ const next = document.getElementById('next');
+ let current = 0;
+ function show(index){
+   current = Math.max(0, Math.min(slides.length - 1, index));
+   slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
+   counter.textContent = `${String(current+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+   progress.style.width = `${((current+1)/slides.length)*100}%`;
+   prev.disabled = current===0; next.disabled = current===slides.length-1;
+   document.title = `${String(current+1).padStart(2,'0')} — A evolução do YouTube`;
+ }
+ prev.addEventListener('click',()=>show(current-1));
+ next.addEventListener('click',()=>show(current+1));
+ document.addEventListener('keydown',e=>{
+   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}
+   if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}
+   if(e.key==='Home')show(0);
+   if(e.key==='End')show(slides.length-1);
+ });
+ let startX=0;
+ document.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
+ document.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].screenX-startX;
+   if(Math.abs(dx)>65)show(current+(dx<0?1:-1));
+ },{passive:true});
+ show(0);
+})();
+</script>
+</body>
+</html>
