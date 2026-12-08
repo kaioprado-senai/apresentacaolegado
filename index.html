@@ -57,6 +57,9 @@ p{font-size:clamp(15px,1.55vw,20px);line-height:1.55;color:#d0d0d0;max-width:850
 .stat{background:#1d1d1d;border-radius:20px;padding:24px;border:1px solid #ffffff12}
 .stat b{font-size:clamp(32px,4vw,52px);letter-spacing:-.06em;display:block;color:white}
 .stat small{color:#aaa;font-size:13px}
+ .video-embed{background:#191919;border:1px solid #ffffff18;border-radius:20px;padding:14px;box-shadow:0 18px 50px #0005}
+ .video-embed iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+ .video-caption{font-size:13px;color:#aaa;margin:12px 4px 2px}
 .feature-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
 .feature{display:flex;gap:13px;align-items:flex-start;padding:16px;background:#1b1b1b;border:1px solid #ffffff10;border-radius:16px}
 .feature .ico{flex:0 0 34px;height:34px;border-radius:11px;background:#ff003322;color:#ff4568;display:grid;place-items:center;font-weight:900}
@@ -123,11 +126,22 @@ p{font-size:clamp(15px,1.55vw,20px);line-height:1.55;color:#d0d0d0;max-width:850
  <h2>Uma ideia simples, <span class="accent">uma mudança enorme.</span></h2>
  <div class="split">
   <div>
-   <p>O YouTube nasceu em fevereiro de 2005, criado por Chad Hurley, Steve Chen e Jawed Karim. A proposta era facilitar o envio e o compartilhamento de vídeos pela internet.</p>
-   <p>Naquele período, publicar vídeos online era menos simples: arquivos pesados, conexões lentas e pouca praticidade dificultavam a experiência.</p>
-   <div class="pills"><span class="pill">Fundação: fevereiro de 2005</span><span class="pill">Primeiro vídeo: abril de 2005</span></div>
+    <p>O YouTube nasceu em fevereiro de 2005, criado por Chad Hurley, Steve Chen e Jawed Karim. A proposta era facilitar o envio e o compartilhamento de vídeos pela internet.</p>
+    <p>Naquele período, publicar vídeos online era menos simples: arquivos pesados, conexões lentas e pouca praticidade dificultavam a experiência.</p>
+    <div class="pills"><span class="pill">Fundação: fevereiro de 2005</span><span class="pill">Primeiro vídeo: abril de 2005</span></div>
+   </div>
+   <div class="video-embed">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/jNQXAC9IVRw"
+      title="Me at the zoo — primeiro vídeo do YouTube"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+    <p class="video-caption"><strong style="color:white">“Me at the zoo”</strong> · Publicado em 23 de abril de 2005</p>
+   </div>
   </div>
-  <div class="stat"><small>PRIMEIRO VÍDEO DA PLATAFORMA</small><b>“Me at the zoo”</b><p>Publicado em 23 de abril de 2005. Um registro curto no zoológico de San Diego que marcou o início da história do YouTube.</p></div>
  </div>
 </section>
 
